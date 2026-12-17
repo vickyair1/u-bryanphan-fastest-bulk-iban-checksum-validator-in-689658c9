@@ -2,7 +2,7 @@
 // One pass over the input bytes. Head fast path for a compact CCdd start,
 // slow path only for spaced/broken heads. Body: digit pairs and letter
 // pairs folded into a running remainder, reduced mod 97 only when it passes
-// 1e7 (keeps arithmetic in small integers). Rearrangement algebra: moving
+// 1e8 (one more pair fold between reductions; r stays under ~1e12, exact). Rearrangement algebra: moving
 // CCdd to the end multiplies the body value by 10^6, and 10^6 mod 97 = 27,
 // so validity is (body mod 97) === target, where target is folded from the
 // head once. Invalid lines are skipped with the native newline search.
@@ -45,9 +45,9 @@ while(i<n){
  }
  let r=0,bad=0,end=n;
  while(i<n){const c=buf[i];
-  if(c>=48&&c<=57){const a=buf[i+1];if(a>=48&&a<=57){r=r*100+(c-48)*10+a-48;i+=2;}else{r=r*10+c-48;i++;}if(r>1e7)r%=97;}
+  if(c>=48&&c<=57){const a=buf[i+1];if(a>=48&&a<=57){r=r*100+(c-48)*10+a-48;i+=2;}else{r=r*10+c-48;i++;}if(r>1e8)r%=97;}
   else if(c===32){sp++;i++;}
-  else if(((c|32)-97)>>>0<26){const a=buf[i+1];if(a>=48&&a<=57){r=r*1000+((c&~32)-55)*10+a-48;i+=2;}else if(((a|32)-97)>>>0<26){r=r*10000+((c&~32)-55)*100+(a&~32)-55;i+=2;}else{r=r*100+(c&~32)-55;i++;}if(r>1e7)r%=97;}
+  else if(((c|32)-97)>>>0<26){const a=buf[i+1];if(a>=48&&a<=57){r=r*1000+((c&~32)-55)*10+a-48;i+=2;}else if(((a|32)-97)>>>0<26){r=r*10000+((c&~32)-55)*100+(a&~32)-55;i+=2;}else{r=r*100+(c&~32)-55;i++;}if(r>1e8)r%=97;}
   else if(c===10){end=i;i++;break;}
   else{bad=1;break;}
  }
